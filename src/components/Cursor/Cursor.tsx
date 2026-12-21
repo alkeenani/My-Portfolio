@@ -31,16 +31,19 @@ const Cursor: React.FC = () => {
     const pos = { x: -100, y: -100 };      // pointer (native cursor)
     const ring = { x: -100, y: -100 };     // trailing circle
     let snap = true;                       // snap circle on state enter
+    let disc = false;                      // blend/label disc state (tighter follow)
     let raf = 0;
     let magnet: HTMLElement | null = null;
 
-    // The circle trails the native cursor with a gentle lerp (0.35/frame:
-    // smooth follow, never far behind). On entering a new state it snaps
-    // to the pointer so the disc grows around the cursor, not elsewhere.
+    // The circle trails the native cursor with a lazy lerp (0.2/frame in
+    // base/hover states — Mohamed asked for more delay, "اخر الدايرة شوية").
+    // In blend/label disc states it follows tighter (0.3/frame) and snaps
+    // on state enter so the disc grows around the cursor, not elsewhere.
     const loop = () => {
       if (snap) { ring.x = pos.x; ring.y = pos.y; snap = false; }
-      ring.x += (pos.x - ring.x) * 0.35;
-      ring.y += (pos.y - ring.y) * 0.35;
+      const lerp = disc ? 0.3 : 0.2;
+      ring.x += (pos.x - ring.x) * lerp;
+      ring.y += (pos.y - ring.y) * lerp;
       if (ringRef.current) {
         ringRef.current.style.transform =
           `translate3d(${ring.x}px, ${ring.y}px, 0) translate(-50%, -50%)`;
@@ -77,6 +80,7 @@ const Cursor: React.FC = () => {
         nextBlend = 'text';
       }
       setBlend((prev) => { if (prev !== nextBlend) snap = true; return nextBlend; });
+      disc = Boolean(nextLabel || nextBlend);
       const m = target.closest<HTMLElement>('[data-magnetic]');
       if (m !== magnet) {
         if (magnet) magnet.style.transform = '';
