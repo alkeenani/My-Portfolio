@@ -35,13 +35,14 @@ const Cursor: React.FC = () => {
     let raf = 0;
     let magnet: HTMLElement | null = null;
 
-    // The circle trails the native cursor with a lazy lerp (0.2/frame in
-    // base/hover states — Mohamed asked for more delay, "اخر الدايرة شوية").
-    // In blend/label disc states it follows tighter (0.3/frame) and snaps
-    // on state enter so the disc grows around the cursor, not elsewhere.
+    // The circle trails the native cursor with a very lazy lerp (0.08/frame
+    // in base/hover states — Mohamed asked for even more delay, "لسه اخرها
+    // كمان زي الأول", a clearly noticeable lazy trail like the original).
+    // In blend/label disc states it follows a bit tighter (0.15/frame) and
+    // snaps on state enter so the disc grows around the cursor, not elsewhere.
     const loop = () => {
       if (snap) { ring.x = pos.x; ring.y = pos.y; snap = false; }
-      const lerp = disc ? 0.3 : 0.2;
+      const lerp = disc ? 0.15 : 0.08;
       ring.x += (pos.x - ring.x) * lerp;
       ring.y += (pos.y - ring.y) * lerp;
       if (ringRef.current) {
