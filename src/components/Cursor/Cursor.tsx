@@ -2,10 +2,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import './Cursor.css';
 
 /**
- * Mohamed's dot cursor, upgraded:
- * - the dot stays, tight to the pointer
- * - the ring tracks the pointer 1:1 (no trail: a lagging ring reads
- *   as broken); smoothness comes from size/colour transitions only
+ * Mohamed's circle cursor:
+ * - the NATIVE mouse cursor stays visible at all times
+ * - the circle follows it with a smooth trailing lerp, expanding over
+ *   text/photo/projects; it never replaces the real pointer
  * - hovering a project image grows the ring into a labelled disc ("View")
  * - over text the ring grows into a mix-blend-difference disc, flipping the
  *   colour of the words underneath; over the portrait it grows larger with
@@ -14,7 +14,6 @@ import './Cursor.css';
  * Pointer-fine devices only; disabled for touch and reduced motion.
  */
 const Cursor: React.FC = () => {
-  const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const [label, setLabel] = useState('');
   const [hovering, setHovering] = useState(false);
@@ -29,17 +28,23 @@ const Cursor: React.FC = () => {
     if (!fine || reduced) return;
     setEnabled(true);
 
-    const pos = { x: -100, y: -100 };
+    const pos = { x: -100, y: -100 };      // pointer (native cursor)
+    const ring = { x: -100, y: -100 };     // trailing circle
+    let snap = true;                       // snap circle on state enter
     let raf = 0;
     let magnet: HTMLElement | null = null;
 
-    // 1:1 tracking, no lerp/trail in any state: dot and ring are painted
-    // at the exact last pointer position every frame (clientX/Y are
-    // viewport coords, so scroll/zoom/DPR need no compensation).
+    // The circle trails the native cursor with a gentle lerp (0.35/frame:
+    // smooth follow, never far behind). On entering a new state it snaps
+    // to the pointer so the disc grows around the cursor, not elsewhere.
     const loop = () => {
-      const t = `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%)`;
-      if (dotRef.current) dotRef.current.style.transform = t;
-      if (ringRef.current) ringRef.current.style.transform = t;
+      if (snap) { ring.x = pos.x; ring.y = pos.y; snap = false; }
+      ring.x += (pos.x - ring.x) * 0.35;
+      ring.y += (pos.y - ring.y) * 0.35;
+      if (ringRef.current) {
+        ringRef.current.style.transform =
+          `translate3d(${ring.x}px, ${ring.y}px, 0) translate(-50%, -50%)`;
+      }
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
@@ -60,7 +65,8 @@ const Cursor: React.FC = () => {
       pos.y = e.clientY;
       const target = e.target as HTMLElement;
       const labelled = target.closest<HTMLElement>('[data-cursor]');
-      setLabel(labelled?.dataset.cursor ?? '');
+      const nextLabel = labelled?.dataset.cursor ?? '';
+      setLabel((prev) => { if (prev !== nextLabel) snap = true; return nextLabel; });
       setHovering(Boolean(target.closest('a, button, [data-cursor]')));
       let nextBlend: 'text' | 'photo' | '' = '';
       if (labelled || target.closest('input, textarea, select')) {
@@ -70,7 +76,7 @@ const Cursor: React.FC = () => {
       } else if (target.closest('h1, h2, h3, p, li, a, button, dt, dd, figcaption, label, .marquee-item, .wordmark')) {
         nextBlend = 'text';
       }
-      setBlend(nextBlend);
+      setBlend((prev) => { if (prev !== nextBlend) snap = true; return nextBlend; });
       const m = target.closest<HTMLElement>('[data-magnetic]');
       if (m !== magnet) {
         if (magnet) magnet.style.transform = '';
@@ -132,7 +138,6 @@ const Cursor: React.FC = () => {
       <div ref={ringRef} className={`cursor-ring${label ? ' is-label' : ''}${blend && !label ? ` is-blend is-blend-${blend}` : ''}${hovering && !label && !blend ? ' is-hover' : ''}${pressed ? ' is-pressed' : ''}${selecting ? ' is-selecting' : ''}`} aria-hidden="true">
         {label && <span className="cursor-ring-label">{label}</span>}
       </div>
-      <div ref={dotRef} className={`cursor-dot${label || blend || selecting ? ' is-hidden' : ''}${pressed ? ' is-pressed' : ''}`} aria-hidden="true" />
     </>
   );
 };
