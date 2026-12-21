@@ -31,10 +31,17 @@ const Cursor: React.FC = () => {
     const ring = { x: -100, y: -100 };
     let raf = 0;
     let magnet: HTMLElement | null = null;
+    // The big disc states (blend/label) must stay centred on the pointer —
+    // a slow trailing lerp leaves the disc far behind on fast moves, which
+    // reads as broken. Only the small idle ring gets the lazy trail.
+    let tight = false;
 
     const loop = () => {
-      ring.x += (pos.x - ring.x) * 0.16;
-      ring.y += (pos.y - ring.y) * 0.16;
+      const k = tight ? 0.5 : 0.2;
+      ring.x += (pos.x - ring.x) * k;
+      ring.y += (pos.y - ring.y) * k;
+      if (Math.abs(pos.x - ring.x) < 0.1) ring.x = pos.x;
+      if (Math.abs(pos.y - ring.y) < 0.1) ring.y = pos.y;
       if (dotRef.current) {
         dotRef.current.style.transform = `translate(${pos.x}px, ${pos.y}px) translate(-50%, -50%)`;
       }
@@ -57,19 +64,23 @@ const Cursor: React.FC = () => {
     };
 
     const onOver = (e: MouseEvent) => {
+      pos.x = e.clientX;
+      pos.y = e.clientY;
       const target = e.target as HTMLElement;
       const labelled = target.closest<HTMLElement>('[data-cursor]');
       setLabel(labelled?.dataset.cursor ?? '');
       setHovering(Boolean(target.closest('a, button, [data-cursor]')));
+      let nextBlend: 'text' | 'photo' | '' = '';
       if (labelled || target.closest('input, textarea, select')) {
-        setBlend('');
+        nextBlend = '';
       } else if (target.closest('.about-photo img')) {
-        setBlend('photo');
+        nextBlend = 'photo';
       } else if (target.closest('h1, h2, h3, p, li, a, button, dt, dd, figcaption, label, .marquee-item, .wordmark')) {
-        setBlend('text');
-      } else {
-        setBlend('');
+        nextBlend = 'text';
       }
+      setBlend(nextBlend);
+      tight = Boolean(labelled || nextBlend);
+      if (tight) { ring.x = pos.x; ring.y = pos.y; }
       const m = target.closest<HTMLElement>('[data-magnetic]');
       if (m !== magnet) {
         if (magnet) magnet.style.transform = '';
