@@ -59,7 +59,7 @@ export const translations = {
       learningTitle: 'Learning now',
       learning: [
         ['Marketing', 'as MERN co-lead on a marketing team'],
-        ['English', 'one hour a day, academic vocabulary first'],
+        ['Developing myself', 'English, one hour a day — academic vocabulary first'],
         ['Testing & Docker', 'basics in place, going deeper'],
       ],
     },
@@ -148,7 +148,7 @@ export const translations = {
       learningTitle: 'بتعلم حاليًا',
       learning: [
         ['الماركيتنج', 'ككو-ليد MERN في فريق ماركيتنج'],
-        ['الإنجليزي', 'ساعة يوميًا، المفردات الأكاديمية أولًا'],
+        ['بطور نفسي', 'الإنجليزي ساعة يوميًا، المفردات الأكاديمية أولًا'],
         ['الاختبارات وDocker', 'الأساسيات موجودة، وبتعمق'],
       ],
     },
