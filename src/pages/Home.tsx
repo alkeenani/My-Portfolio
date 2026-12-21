@@ -248,10 +248,6 @@ const Home: React.FC = () => {
                 <a href={`mailto:${EMAIL}`} dir="ltr">{EMAIL}</a>
               </div>
               <div className="direct-row">
-                <span>{t.contact.locationLabel}</span>
-                <p>{t.contact.location}</p>
-              </div>
-              <div className="direct-row">
                 <span>{t.contact.availabilityLabel}</span>
                 <p>{t.contact.availability}</p>
               </div>
@@ -268,7 +264,7 @@ const Home: React.FC = () => {
 
       <footer className="site-footer">
         <p className="footer-name">Mohamed Ebrahim<span className="peach-dot">.</span></p>
-        <p>{t.footer.based} — {t.footer.localTime} <span dir="ltr" className="footer-time">{time}</span></p>
+        <p>{t.footer.localTime} <span dir="ltr" className="footer-time">{time}</span></p>
         <p className="footer-built">{t.footer.built}</p>
         <div className="footer-row">
           <p>{t.footer.rights}</p>

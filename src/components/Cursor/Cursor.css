@@ -43,6 +43,24 @@
   background: var(--ink);
   border-color: var(--ink);
 }
+
+/* Difference disc: grows over text and flips the colour underneath.
+   White + difference inverts whatever is below, on cream and dark alike. */
+.cursor-ring.is-blend {
+  mix-blend-mode: difference;
+  border-color: transparent;
+  background: #fff;
+}
+.cursor-ring.is-blend-text {
+  width: 72px;
+  height: 72px;
+}
+.cursor-ring.is-blend-photo {
+  width: 104px;
+  height: 104px;
+  /* warm tint: difference against skin/photo tones shifts hue, not just light */
+  background: #ffc9a8;
+}
 .cursor-ring.is-pressed { scale: 0.88; }
 .cursor-ring-label {
   font-family: var(--font-mono);

@@ -6,6 +6,9 @@ import './Cursor.css';
  * - the dot stays, tight to the pointer
  * - a trailing ring follows with spring physics (lerp in rAF)
  * - hovering a project image grows the ring into a labelled disc ("View")
+ * - over text the ring grows into a mix-blend-difference disc, flipping the
+ *   colour of the words underneath; over the portrait it grows larger with
+ *   a warm tint so the photo shifts colour under it
  * - elements with [data-magnetic] lean toward the pointer
  * Pointer-fine devices only; disabled for touch and reduced motion.
  */
@@ -14,6 +17,7 @@ const Cursor: React.FC = () => {
   const ringRef = useRef<HTMLDivElement>(null);
   const [label, setLabel] = useState('');
   const [hovering, setHovering] = useState(false);
+  const [blend, setBlend] = useState<'text' | 'photo' | ''>('');
   const [pressed, setPressed] = useState(false);
   const [enabled, setEnabled] = useState(false);
 
@@ -57,6 +61,15 @@ const Cursor: React.FC = () => {
       const labelled = target.closest<HTMLElement>('[data-cursor]');
       setLabel(labelled?.dataset.cursor ?? '');
       setHovering(Boolean(target.closest('a, button, [data-cursor]')));
+      if (labelled || target.closest('input, textarea, select')) {
+        setBlend('');
+      } else if (target.closest('.about-photo img')) {
+        setBlend('photo');
+      } else if (target.closest('h1, h2, h3, p, li, a, button, dt, dd, figcaption, label, .marquee-item, .wordmark')) {
+        setBlend('text');
+      } else {
+        setBlend('');
+      }
       const m = target.closest<HTMLElement>('[data-magnetic]');
       if (m !== magnet) {
         if (magnet) magnet.style.transform = '';
@@ -88,10 +101,10 @@ const Cursor: React.FC = () => {
 
   return (
     <>
-      <div ref={ringRef} className={`cursor-ring${label ? ' is-label' : ''}${hovering && !label ? ' is-hover' : ''}${pressed ? ' is-pressed' : ''}`} aria-hidden="true">
+      <div ref={ringRef} className={`cursor-ring${label ? ' is-label' : ''}${blend && !label ? ` is-blend is-blend-${blend}` : ''}${hovering && !label && !blend ? ' is-hover' : ''}${pressed ? ' is-pressed' : ''}`} aria-hidden="true">
         {label && <span className="cursor-ring-label">{label}</span>}
       </div>
-      <div ref={dotRef} className={`cursor-dot${label ? ' is-hidden' : ''}${pressed ? ' is-pressed' : ''}`} aria-hidden="true" />
+      <div ref={dotRef} className={`cursor-dot${label || blend ? ' is-hidden' : ''}${pressed ? ' is-pressed' : ''}`} aria-hidden="true" />
     </>
   );
 };

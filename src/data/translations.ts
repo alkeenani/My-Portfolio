@@ -2,7 +2,7 @@ export const translations = {
   en: {
     nav: { work: 'Work', about: 'About', stack: 'Stack', contact: 'Contact' },
     hero: {
-      role: 'MERN stack developer — Sadat City, Egypt',
+      role: 'MERN stack developer',
       line1: 'I build web apps',
       line2a: 'with ',
       line2em: 'React',
@@ -29,14 +29,13 @@ export const translations = {
     },
     about: {
       label: '02 — About',
-      title: 'A student who',
-      titleEm: 'ships.',
+      title: 'Small, complete,',
+      titleEm: 'and shipped.',
       paragraphs: [
         "I'm Mohamed Ebrahim, an Information Systems student at Sadat City University (2024–2028) and a MERN stack developer. I finished the DEPI React Frontend track, and since then I've been building the way I want to be hired: small, complete, deployed.",
         'What I can do for you: a fast marketing site that reads well on a phone, a storefront or menu with ordering, or the front end of a bigger MERN app — with the API behind it when you need one. I write the copy in plain language, keep the layout honest, and test on a real phone width before I call anything done.',
       ],
       facts: [
-        ['Based in', 'Sadat City, Egypt'],
         ['Studying', 'Information Systems, Faculty of Computers & AI — Sadat City University'],
         ['Trained', 'DEPI Software Development, React Frontend track (completed)'],
         ['Also', 'MERN co-lead, marketing team — learning marketing as I go'],
@@ -47,7 +46,7 @@ export const translations = {
     stack: {
       label: '03 — Stack',
       title: 'Tools I reach for,',
-      titleEm: 'no percentages.',
+      titleEm: 'proven in real projects.',
       buildTitle: 'Build with',
       build: [
         ['React + TypeScript', 'the Al-Alamy ordering site and this portfolio'],
@@ -70,8 +69,6 @@ export const translations = {
       titleEm: 'in mind?',
       sub: 'Tell me what you are building and when you need it. I reply within a day or two.',
       emailLabel: 'Email',
-      locationLabel: 'Location',
-      location: 'Sadat City, Egypt (UTC+2)',
       availabilityLabel: 'Availability',
       availability: 'Freelance projects and junior roles — evenings, around university',
       name: 'Your name',
@@ -85,7 +82,6 @@ export const translations = {
       errors: { name: 'Please add your name.', email: 'That email looks incomplete.', message: 'Tell me a little about the project.' },
     },
     footer: {
-      based: 'Based in Sadat City, Egypt',
       localTime: 'Local time',
       backTop: 'Back to top',
       rights: '© 2026 Mohamed Ebrahim',
@@ -95,7 +91,7 @@ export const translations = {
   ar: {
     nav: { work: 'أعمالي', about: 'من أنا', stack: 'أدواتي', contact: 'تواصل' },
     hero: {
-      role: 'مطوّر MERN — مدينة السادات، مصر',
+      role: 'مطوّر MERN',
       line1: 'ببني تطبيقات ويب',
       line2a: 'باستخدام ',
       line2em: 'React',
@@ -122,14 +118,13 @@ export const translations = {
     },
     about: {
       label: '٠٢ — من أنا',
-      title: 'طالب',
-      titleEm: 'بينشر شغله.',
+      title: 'صغير، كامل،',
+      titleEm: 'ومنشور.',
       paragraphs: [
         'أنا محمد إبراهيم، طالب نظم معلومات في جامعة مدينة السادات (2024–2028) ومطوّر MERN. خلصت تراك React Frontend في DEPI، ومن وقتها ببني بالطريقة اللي عاوز أتوظف بيها: صغير، كامل، ومنشور.',
         'اللي أقدر أعملهولك: موقع تسويقي سريع ومقروء على الموبايل، متجر أو منيو بطلبات، أو واجهة تطبيق MERN أكبر — مع الـAPI وراها لو احتجته. بكتب الكلام بلغة بسيطة، وبخلي التصميم صادق، وبجرّب على عرض موبايل حقيقي قبل ما أقول إن الشغل خلص.',
       ],
       facts: [
-        ['المكان', 'مدينة السادات، مصر'],
         ['الدراسة', 'نظم معلومات، كلية الحاسبات والذكاء الاصطناعي — جامعة مدينة السادات'],
         ['التدريب', 'DEPI، تراك React Frontend (مكتمل)'],
         ['كمان', 'كو-ليد MERN في فريق ماركيتنج — وبتعلم ماركيتنج أثناء الشغل'],
@@ -140,7 +135,7 @@ export const translations = {
     stack: {
       label: '٠٣ — الأدوات',
       title: 'أدوات بشتغل بيها،',
-      titleEm: 'من غير نسب مئوية.',
+      titleEm: 'ومجربة في مشاريع حقيقية.',
       buildTitle: 'ببني بـ',
       build: [
         ['React + TypeScript', 'موقع طلبات العالمي والبورتفوليو ده'],
@@ -163,8 +158,6 @@ export const translations = {
       titleEm: 'في بالك؟',
       sub: 'قولي بتبني إيه ومحتاجه إمتى. برد خلال يوم أو اتنين.',
       emailLabel: 'الإيميل',
-      locationLabel: 'المكان',
-      location: 'مدينة السادات، مصر (UTC+2)',
       availabilityLabel: 'التوفر',
       availability: 'مشاريع فريلانس ووظائف جونيور — بالليل، حوالين الجامعة',
       name: 'اسمك',
@@ -178,7 +171,6 @@ export const translations = {
       errors: { name: 'اكتب اسمك لو سمحت.', email: 'الإيميل شكله ناقص.', message: 'احكيلي شوية عن المشروع.' },
     },
     footer: {
-      based: 'من مدينة السادات، مصر',
       localTime: 'التوقيت المحلي',
       backTop: 'ارجع لفوق',
       rights: '© 2026 محمد إبراهيم',
