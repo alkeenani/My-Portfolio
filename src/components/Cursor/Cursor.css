@@ -1,3 +1,95 @@
+/* Mohamed's circle cursor: the native mouse stays visible, this ring
+   follows it (JS owns transform via translate3d + translate(-50%,-50%)).
+   Transitions cover size/colour only — never transform. */
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--sage-deep, #2F5D4E);
+  background: transparent;
+  pointer-events: none;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  transition:
+    width 0.28s ease,
+    height 0.28s ease,
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    opacity 0.2s ease;
+}
+
+.cursor-ring.is-hover {
+  width: 52px;
+  height: 52px;
+  border-color: var(--peach, #D9825F);
+  background: rgba(217, 130, 95, 0.12);
+}
+
+/* Over text: white difference disc flips the colour of words underneath */
+.cursor-ring.is-blend-text {
+  width: 72px;
+  height: 72px;
+  background: #fff;
+  border-color: transparent;
+  mix-blend-mode: difference;
+}
+
+/* Over the portrait: larger warm-tinted blend disc */
+.cursor-ring.is-blend-photo {
+  width: 104px;
+  height: 104px;
+  background: #ffc9a8;
+  border-color: transparent;
+  mix-blend-mode: difference;
+}
+
+/* Over project images: labelled "View" disc */
+.cursor-ring.is-label {
+  width: 76px;
+  height: 76px;
+  background: var(--peach, #D9825F);
+  border-color: transparent;
+}
+
+.cursor-ring-label {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #16302A;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cursor-ring.is-pressed {
+  width: 28px;
+  height: 28px;
+}
+
+.cursor-ring.is-label.is-pressed,
+.cursor-ring.is-blend-text.is-pressed {
+  width: 64px;
+  height: 64px;
+}
+
+.cursor-ring.is-blend-photo.is-pressed {
+  width: 92px;
+  height: 92px;
+}
+
+/* While selecting text the disc hides; native cursor does the job */
+.cursor-ring.is-selecting,
+body.is-selecting .cursor-ring {
+  opacity: 0;
+}
+
 @media (pointer: coarse), (prefers-reduced-motion: reduce) {
   .cursor-ring { display: none; }
 }
