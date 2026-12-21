@@ -18,8 +18,9 @@
   border-bottom: 1px solid transparent;
 }
 .site-header.is-scrolled {
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter: blur(10px);
+  /* solid-ish bg, no backdrop blur: blur on a fixed header repaints the
+     whole strip every scroll frame and is a classic scroll-jank source */
+  background: color-mix(in srgb, var(--paper) 96%, transparent);
   border-bottom-color: var(--line);
   padding-block: 0.6rem;
 }
@@ -40,7 +41,7 @@
 
 /* ——— Hero ——— */
 .hero {
-  position: relative; overflow: hidden;
+  position: relative; overflow: hidden; contain: paint;
   padding: 7.5rem 1.25rem 3.5rem;
   max-width: 1440px; margin-inline: auto;
 }
@@ -49,7 +50,7 @@
   font-family: var(--font-display); font-weight: 600;
   font-size: clamp(7rem, 26vw, 22rem); line-height: 1;
   color: transparent; -webkit-text-stroke: 1px var(--line-strong);
-  opacity: 0.35; pointer-events: none; user-select: none; letter-spacing: -0.03em;
+  opacity: 0.35; pointer-events: none; will-change: transform; user-select: none; letter-spacing: -0.03em;
 }
 .hero-role {
   font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.16em;
@@ -91,7 +92,8 @@ html[lang='ar'] .hero-title em { font-style: normal; color: var(--peach-ink); }
   border-block: 1px solid var(--line); overflow: hidden;
   padding-block: 0.95rem; background: var(--paper-2);
 }
-.marquee-track { display: flex; width: max-content; animation: marquee 30s linear infinite; }
+.marquee-track { display: flex; width: max-content; animation: marquee 30s linear infinite; will-change: transform; }
+.marquee.is-offscreen .marquee-track { animation-play-state: paused; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 .marquee-chunk { display: flex; }
 .marquee-item {
@@ -130,9 +132,10 @@ html[lang='ar'] .section-title em { font-style: normal; color: var(--peach-ink);
 }
 .project-media img {
   width: 100%; height: 100%; object-fit: cover; object-position: top center;
-  transition: filter 0.4s ease;
+  /* no filter here: GSAP scrubs scale on scroll, and a filter forces a
+     full repaint of the large image every scrub frame */
+  will-change: transform;
 }
-.project-media:hover img { filter: saturate(1.08); }
 .project-index {
   position: absolute; top: 0.9rem; inset-inline-start: 0.9rem;
   font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.12em;
@@ -195,7 +198,6 @@ html[lang='ar'] .more-name { font-family: 'Cairo', sans-serif; font-weight: 700;
 .about-photo img {
   width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top center;
   border-radius: 999px 999px 6px 6px; border: 1px solid var(--line);
-  filter: saturate(0.88) contrast(1.02);
 }
 .about-photo figcaption {
   margin-top: 0.9rem; font-family: var(--font-mono); font-size: 0.78rem;

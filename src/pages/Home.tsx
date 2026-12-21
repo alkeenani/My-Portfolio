@@ -19,10 +19,14 @@ const Home: React.FC = () => {
   const { language, toggleLanguage, t } = useLanguage();
   const rootRef = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
-  const [time, setTime] = useState('');
+  const timeRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    let last = false;
+    const onScroll = () => {
+      const next = window.scrollY > 24;
+      if (next !== last) { last = next; setScrolled(next); }
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -32,11 +36,24 @@ const Home: React.FC = () => {
     const fmt = new Intl.DateTimeFormat(language === 'ar' ? 'ar-EG' : 'en-GB', {
       hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Africa/Cairo',
     });
-    const tick = () => setTime(fmt.format(new Date()));
+    // write straight to the DOM node: a 1s setState re-rendered the whole
+    // page every second, a periodic scroll-jank spike
+    const tick = () => { if (timeRef.current) timeRef.current.textContent = fmt.format(new Date()); };
     tick();
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
   }, [language]);
+
+  useEffect(() => {
+    const marquee = rootRef.current?.querySelector('.marquee');
+    if (!marquee) return;
+    const io = new IntersectionObserver(
+      ([e]) => marquee.classList.toggle('is-offscreen', !e.isIntersecting),
+      { rootMargin: '80px' },
+    );
+    io.observe(marquee);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -55,7 +72,7 @@ const Home: React.FC = () => {
             scrollTrigger: { trigger: el, start: 'top 86%' } });
       });
       gsap.utils.toArray<HTMLElement>('.project-media img').forEach((img) => {
-        gsap.fromTo(img, { scale: 1.14 }, {
+        gsap.fromTo(img, { scale: 1.08 }, {
           scale: 1, ease: 'none',
           scrollTrigger: { trigger: img.closest('.project'), start: 'top bottom', end: 'bottom top', scrub: true },
         });
@@ -144,7 +161,7 @@ const Home: React.FC = () => {
                   data-cursor={t.work.view}
                   aria-label={`${ar ? p.titleAr : p.title} — ${p.live ? t.work.live : t.work.source}`}
                 >
-                  <img src={p.image} alt={p.imageAlt} loading={i === 0 ? 'eager' : 'lazy'} />
+                  <img src={p.image} alt={p.imageAlt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
                   <span className="project-index">{p.index}</span>
                 </a>
                 <div className="project-body">
@@ -193,7 +210,7 @@ const Home: React.FC = () => {
           </div>
           <div className="about-grid">
             <figure className="about-photo" data-reveal>
-              <img src={portrait} alt="Mohamed Ebrahim" loading="lazy" />
+              <img src={portrait} alt="Mohamed Ebrahim" loading="lazy" decoding="async" />
               <figcaption>Mohamed Ebrahim<span className="peach-dot">.</span></figcaption>
             </figure>
             <div className="about-text" data-reveal>
@@ -264,7 +281,7 @@ const Home: React.FC = () => {
 
       <footer className="site-footer">
         <p className="footer-name">Mohamed Ebrahim<span className="peach-dot">.</span></p>
-        <p>{t.footer.localTime} <span dir="ltr" className="footer-time">{time}</span></p>
+        <p>{t.footer.localTime} <span dir="ltr" className="footer-time"><span ref={timeRef} /></span></p>
         <p className="footer-built">{t.footer.built}</p>
         <div className="footer-row">
           <p>{t.footer.rights}</p>
