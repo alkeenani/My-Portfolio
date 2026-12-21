@@ -56,12 +56,6 @@ export const translations = {
         ['JavaScript', 'games and tools: DivTask, Guess The Word'],
         ['Git & GitHub', 'every project above is public'],
       ],
-      learningTitle: 'Learning now',
-      learning: [
-        ['Marketing', 'as MERN co-lead on a marketing team'],
-        ['Developing myself', 'English, one hour a day — academic vocabulary first'],
-        ['Testing & Docker', 'basics in place, going deeper'],
-      ],
     },
     contact: {
       label: '04 — Contact',
@@ -144,12 +138,6 @@ export const translations = {
         ['HTML5 + CSS3', 'لاندينج الكناني — من غير أي فريمورك'],
         ['JavaScript', 'ألعاب وأدوات: DivTask وGuess The Word'],
         ['Git & GitHub', 'كل المشاريع اللي فوق متاحة للعامة'],
-      ],
-      learningTitle: 'بتعلم حاليًا',
-      learning: [
-        ['الماركيتنج', 'ككو-ليد MERN في فريق ماركيتنج'],
-        ['بطور نفسي', 'الإنجليزي ساعة يوميًا، المفردات الأكاديمية أولًا'],
-        ['الاختبارات وDocker', 'الأساسيات موجودة، وبتعمق'],
       ],
     },
     contact: {

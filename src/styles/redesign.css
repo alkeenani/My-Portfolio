@@ -133,9 +133,16 @@ html[lang='ar'] .section-title em { font-style: normal; color: var(--peach-ink);
 .project-media img {
   width: 100%; height: 100%; object-fit: cover; object-position: top center;
   /* no filter here: GSAP scrubs scale on scroll, and a filter forces a
-     full repaint of the large image every scrub frame */
+     full repaint of the large image every scrub frame. The duotone tint
+     below is a static overlay (opacity-only hover) for the same feel. */
   will-change: transform;
 }
+.project-media::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: var(--sage-deep); mix-blend-mode: soft-light; opacity: 0.55;
+  transition: opacity 0.45s ease;
+}
+.project-media:hover::after { opacity: 0; }
 .project-index {
   position: absolute; top: 0.9rem; inset-inline-start: 0.9rem;
   font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.12em;
@@ -315,7 +322,7 @@ html[lang='ar'] .stack-name { font-family: 'Cairo', sans-serif; font-weight: 700
   .hero-actions { justify-content: flex-end; }
   .section { padding: 6.5rem 2.5rem; }
   .fact { grid-template-columns: 11rem 1fr; gap: 1.5rem; }
-  .stack-grid { grid-template-columns: 1.25fr 1fr; gap: 4rem; }
+  .stack-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; }
   .stack-list li { grid-template-columns: 1fr 1.1fr; align-items: baseline; gap: 1.5rem; }
   .more-list a { grid-template-columns: 14rem 1fr auto auto; }
   .more-note { grid-column: auto; }

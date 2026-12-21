@@ -72,14 +72,14 @@ const Home: React.FC = () => {
             scrollTrigger: { trigger: el, start: 'top 86%' } });
       });
       gsap.utils.toArray<HTMLElement>('.project-media img').forEach((img) => {
-        gsap.fromTo(img, { scale: 1.08 }, {
-          scale: 1, ease: 'none',
-          scrollTrigger: { trigger: img.closest('.project'), start: 'top bottom', end: 'bottom top', scrub: true },
+        gsap.fromTo(img, { scale: 1.14, yPercent: -3 }, {
+          scale: 1, yPercent: 3, ease: 'none',
+          scrollTrigger: { trigger: img.closest('.project'), start: 'top bottom', end: 'bottom top', scrub: 0.6 },
         });
       });
       gsap.to('.hero-ghost', {
         yPercent: 32, ease: 'none',
-        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 },
       });
     }, rootRef);
     return () => ctx.revert();
@@ -237,14 +237,6 @@ const Home: React.FC = () => {
               <h3 className="stack-group">{t.stack.buildTitle}</h3>
               <ul className="stack-list">
                 {t.stack.build.map(([name, note]) => (
-                  <li key={name}><span className="stack-name">{name}</span><span className="stack-note">{note}</span></li>
-                ))}
-              </ul>
-            </div>
-            <div data-reveal>
-              <h3 className="stack-group">{t.stack.learningTitle}</h3>
-              <ul className="stack-list">
-                {t.stack.learning.map(([name, note]) => (
                   <li key={name}><span className="stack-name">{name}</span><span className="stack-note">{note}</span></li>
                 ))}
               </ul>
