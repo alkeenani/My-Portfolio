@@ -1,41 +1,59 @@
 .cursor-dot {
-  width: 20px;
-  height: 20px;
-  background-color: var(--text-color); /* Adaptive: Black in light, White in dark */
-  border-radius: 50%;
   position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--peach-ink);
   pointer-events: none;
   z-index: 9999;
-  transform: translate(-50%, -50%);
-  transition: transform 0.15s ease-out, width 0.3s, height 0.3s, opacity 0.3s;
-  opacity: 0.7;
-  mix-blend-mode: difference; /* Ensures visibility on all backgrounds */
+  will-change: transform;
+  transition: opacity 0.2s ease, scale 0.18s ease;
+}
+.cursor-dot.is-pressed { scale: 0.6; }
+.cursor-dot.is-hidden { opacity: 0; }
+
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid var(--sage);
+  pointer-events: none;
+  z-index: 9998;
+  display: grid;
+  place-items: center;
+  will-change: transform;
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.28s ease, border-color 0.28s ease, scale 0.18s ease;
+}
+.cursor-ring.is-hover {
+  width: 52px;
+  height: 52px;
+  border-color: var(--peach);
+  background: rgba(217, 130, 95, 0.12);
+}
+.cursor-ring.is-label {
+  width: 76px;
+  height: 76px;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.cursor-ring.is-pressed { scale: 0.88; }
+.cursor-ring-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--paper);
 }
 
-/* Hover State - Scale up */
-.cursor-dot.hover {
-  transform: translate(-50%, -50%) scale(2.5);
-  opacity: 0.4;
-  background-color: var(--primary-color);
-  box-shadow: 0 0 15px var(--primary-glow);
-}
+[data-magnetic] { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
 
-/* Click Ripple - Animated via JS adding class */
-.cursor-dot.active {
-  transform: translate(-50%, -50%) scale(0.8);
-}
-
-/* Hide outline, we only want the dot following the arrow */
-.cursor-outline {
-  display: none;
-}
-
-/* Hide on mobile */
-@media (max-width: 1024px) {
-  .cursor-dot, .cursor-outline {
-    display: none;
-  }
-  * {
-    cursor: auto !important;
-  }
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-dot, .cursor-ring { display: none; }
 }
