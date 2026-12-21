@@ -32,7 +32,7 @@ export const translations = {
       title: 'About me,',
       titleEm: 'in short.',
       paragraphs: [
-        "I'm Mohamed Ebrahim, an Information Systems student at Sadat City University (2024–2028) and a MERN stack developer. I finished the DEPI React Frontend track, and since then I've been building the way I want to be hired: small, complete, deployed.",
+        "I'm Mohamed Ebrahim, an Information Systems student at Sadat City University (2024–2028) and a MERN stack developer. I finished the DEPI React Frontend track, and since then I've been building real projects and publishing them online.",
         'What I can do for you: a fast marketing site that reads well on a phone, a storefront or menu with ordering, or the front end of a bigger MERN app — with the API behind it when you need one. I write the copy in plain language, keep the layout honest, and test on a real phone width before I call anything done.',
       ],
       facts: [
@@ -114,7 +114,7 @@ export const translations = {
       title: 'نبذة',
       titleEm: 'سريعة عني.',
       paragraphs: [
-        'أنا محمد إبراهيم، طالب نظم معلومات في جامعة مدينة السادات (2024–2028) ومطوّر MERN. خلصت تراك React Frontend في DEPI، ومن وقتها ببني بالطريقة اللي عاوز أتوظف بيها: صغير، كامل، ومنشور.',
+        'أنا محمد إبراهيم، طالب نظم معلومات في جامعة مدينة السادات (2024–2028) ومطوّر MERN. خلصت تراك React Frontend في DEPI، ومن وقتها ببني مشاريع حقيقية وبنشرها أونلاين.',
         'اللي أقدر أعملهولك: موقع تسويقي سريع ومقروء على الموبايل، متجر أو منيو بطلبات، أو واجهة تطبيق MERN أكبر — مع الـAPI وراها لو احتجته. بكتب الكلام بلغة بسيطة، وبخلي التصميم صادق، وبجرّب على عرض موبايل حقيقي قبل ما أقول إن الشغل خلص.',
       ],
       facts: [
