@@ -62,6 +62,7 @@
   background: #ffc9a8;
 }
 .cursor-ring.is-pressed { scale: 0.88; }
+.cursor-ring.is-selecting { opacity: 0; }
 .cursor-ring-label {
   font-family: var(--font-mono);
   font-size: 0.68rem;
@@ -77,6 +78,9 @@
 @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
   body, body a, body button, body label { cursor: none; }
   body input, body textarea, body select { cursor: text; }
+  /* while selecting text, native cursor returns and disc is hidden */
+  body.is-selecting, body.is-selecting a, body.is-selecting button,
+  body.is-selecting label { cursor: text; }
 }
 
 @media (pointer: coarse), (prefers-reduced-motion: reduce) {

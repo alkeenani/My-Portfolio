@@ -274,7 +274,6 @@ const Home: React.FC = () => {
       <footer className="site-footer">
         <p className="footer-name">Mohamed Ebrahim<span className="peach-dot">.</span></p>
         <p>{t.footer.localTime} <span dir="ltr" className="footer-time"><span ref={timeRef} /></span></p>
-        <p className="footer-built">{t.footer.built}</p>
         <div className="footer-row">
           <p>{t.footer.rights}</p>
           <a href="#top" className="back-top">{t.footer.backTop}<ArrowUp size={15} /></a>

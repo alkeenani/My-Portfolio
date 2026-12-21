@@ -4,7 +4,8 @@ import './Cursor.css';
 /**
  * Mohamed's dot cursor, upgraded:
  * - the dot stays, tight to the pointer
- * - a trailing ring follows with spring physics (lerp in rAF)
+ * - the ring tracks the pointer 1:1 (no trail: a lagging ring reads
+ *   as broken); smoothness comes from size/colour transitions only
  * - hovering a project image grows the ring into a labelled disc ("View")
  * - over text the ring grows into a mix-blend-difference disc, flipping the
  *   colour of the words underneath; over the portrait it grows larger with
@@ -19,6 +20,7 @@ const Cursor: React.FC = () => {
   const [hovering, setHovering] = useState(false);
   const [blend, setBlend] = useState<'text' | 'photo' | ''>('');
   const [pressed, setPressed] = useState(false);
+  const [selecting, setSelecting] = useState(false);
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
@@ -28,26 +30,16 @@ const Cursor: React.FC = () => {
     setEnabled(true);
 
     const pos = { x: -100, y: -100 };
-    const ring = { x: -100, y: -100 };
     let raf = 0;
     let magnet: HTMLElement | null = null;
-    // The big disc states (blend/label) must stay centred on the pointer —
-    // a slow trailing lerp leaves the disc far behind on fast moves, which
-    // reads as broken. Only the small idle ring gets the lazy trail.
-    let tight = false;
 
+    // 1:1 tracking, no lerp/trail in any state: dot and ring are painted
+    // at the exact last pointer position every frame (clientX/Y are
+    // viewport coords, so scroll/zoom/DPR need no compensation).
     const loop = () => {
-      const k = tight ? 0.5 : 0.2;
-      ring.x += (pos.x - ring.x) * k;
-      ring.y += (pos.y - ring.y) * k;
-      if (Math.abs(pos.x - ring.x) < 0.1) ring.x = pos.x;
-      if (Math.abs(pos.y - ring.y) < 0.1) ring.y = pos.y;
-      if (dotRef.current) {
-        dotRef.current.style.transform = `translate(${pos.x}px, ${pos.y}px) translate(-50%, -50%)`;
-      }
-      if (ringRef.current) {
-        ringRef.current.style.transform = `translate(${ring.x}px, ${ring.y}px) translate(-50%, -50%)`;
-      }
+      const t = `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%)`;
+      if (dotRef.current) dotRef.current.style.transform = t;
+      if (ringRef.current) ringRef.current.style.transform = t;
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
@@ -79,8 +71,6 @@ const Cursor: React.FC = () => {
         nextBlend = 'text';
       }
       setBlend(nextBlend);
-      tight = Boolean(labelled || nextBlend);
-      if (tight) { ring.x = pos.x; ring.y = pos.y; }
       const m = target.closest<HTMLElement>('[data-magnetic]');
       if (m !== magnet) {
         if (magnet) magnet.style.transform = '';
@@ -88,13 +78,38 @@ const Cursor: React.FC = () => {
       }
     };
 
-    const onDown = () => setPressed(true);
-    const onUp = () => setPressed(false);
+    // Text selection: while dragging a selection the blend disc fights the
+    // selection highlight and can end up far from the pointer. Hide the
+    // custom cursor entirely and give the native cursor back until the
+    // drag ends / selection collapses.
+    let mouseDown = false;
+    const onDown = (e: MouseEvent) => {
+      mouseDown = true;
+      setPressed(true);
+      const t = e.target as HTMLElement;
+      if (!t.closest('a, button, input, textarea, select, [data-cursor]')) {
+        setSelecting(true);
+        document.body.classList.add('is-selecting');
+      }
+    };
+    const endSelect = () => {
+      setSelecting(false);
+      document.body.classList.remove('is-selecting');
+    };
+    const onUp = () => { mouseDown = false; setPressed(false); endSelect(); };
+    const onSelectionChange = () => {
+      const sel = window.getSelection();
+      if (mouseDown && sel && !sel.isCollapsed) {
+        setSelecting(true);
+        document.body.classList.add('is-selecting');
+      }
+    };
     const onLeave = () => { pos.x = -100; pos.y = -100; };
 
     window.addEventListener('mousemove', onMove, { passive: true });
     window.addEventListener('mouseover', onOver, { passive: true });
     window.addEventListener('mousedown', onDown);
+    document.addEventListener('selectionchange', onSelectionChange);
     window.addEventListener('mouseup', onUp);
     document.documentElement.addEventListener('mouseleave', onLeave);
     return () => {
@@ -102,6 +117,8 @@ const Cursor: React.FC = () => {
       window.removeEventListener('mousemove', onMove);
       window.removeEventListener('mouseover', onOver);
       window.removeEventListener('mousedown', onDown);
+      document.removeEventListener('selectionchange', onSelectionChange);
+      document.body.classList.remove('is-selecting');
       window.removeEventListener('mouseup', onUp);
       document.documentElement.removeEventListener('mouseleave', onLeave);
       if (magnet) magnet.style.transform = '';
@@ -112,10 +129,10 @@ const Cursor: React.FC = () => {
 
   return (
     <>
-      <div ref={ringRef} className={`cursor-ring${label ? ' is-label' : ''}${blend && !label ? ` is-blend is-blend-${blend}` : ''}${hovering && !label && !blend ? ' is-hover' : ''}${pressed ? ' is-pressed' : ''}`} aria-hidden="true">
+      <div ref={ringRef} className={`cursor-ring${label ? ' is-label' : ''}${blend && !label ? ` is-blend is-blend-${blend}` : ''}${hovering && !label && !blend ? ' is-hover' : ''}${pressed ? ' is-pressed' : ''}${selecting ? ' is-selecting' : ''}`} aria-hidden="true">
         {label && <span className="cursor-ring-label">{label}</span>}
       </div>
-      <div ref={dotRef} className={`cursor-dot${label || blend ? ' is-hidden' : ''}${pressed ? ' is-pressed' : ''}`} aria-hidden="true" />
+      <div ref={dotRef} className={`cursor-dot${label || blend || selecting ? ' is-hidden' : ''}${pressed ? ' is-pressed' : ''}`} aria-hidden="true" />
     </>
   );
 };

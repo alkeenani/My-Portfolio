@@ -290,7 +290,6 @@ html[lang='ar'] .stack-name { font-family: 'Cairo', sans-serif; font-weight: 700
   font-weight: 550; color: var(--ink); line-height: 1.05; letter-spacing: -0.02em;
 }
 .footer-time { font-family: var(--font-mono); font-size: 0.9em; color: var(--peach-ink); }
-.footer-built { font-size: 0.92rem; }
 .footer-row {
   margin-top: 1.6rem; padding-top: 1.2rem; border-top: 1px solid var(--line);
   display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
