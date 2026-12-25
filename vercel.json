@@ -1,1 +1,1 @@
-{"redirects":[{"destination":"https://my-portfolio-alkenani.vercel.app/:path*","has":[{"type":"host","value":"my-portfolio-ten-lime-21.vercel.app"}],"permanent":true,"source":"/:path*"}]}
+{"redirects":[{"destination":"https://my-portfolio-alkenani.vercel.app/","has":[{"type":"host","value":"my-portfolio-ten-lime-21.vercel.app"}],"permanent":true,"source":"/"},{"destination":"https://my-portfolio-alkenani.vercel.app/:path*","has":[{"type":"host","value":"my-portfolio-ten-lime-21.vercel.app"}],"permanent":true,"source":"/:path*"}]}
