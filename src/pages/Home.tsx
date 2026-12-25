@@ -19,6 +19,8 @@ const Home: React.FC = () => {
   const { language, toggleLanguage, t } = useLanguage();
   const rootRef = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState('top');
+  const progressRef = useRef<HTMLDivElement>(null);
   const timeRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -27,9 +29,20 @@ const Home: React.FC = () => {
       const next = window.scrollY > 24;
       if (next !== last) { last = next; setScrolled(next); }
     };
-    onScroll();
+    const onProgress = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${ratio})`;
+    };
+    onScroll(); onProgress();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('scroll', onProgress, { passive: true });
+    window.addEventListener('resize', onProgress);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('scroll', onProgress);
+      window.removeEventListener('resize', onProgress);
+    };
   }, []);
 
   useEffect(() => {
@@ -52,6 +65,18 @@ const Home: React.FC = () => {
       { rootMargin: '80px' },
     );
     io.observe(marquee);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const ids = ['top', 'work', 'about', 'stack', 'contact'];
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
+      },
+      { rootMargin: '-38% 0px -55% 0px' },
+    );
+    ids.forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
     return () => io.disconnect();
   }, []);
 
@@ -91,15 +116,17 @@ const Home: React.FC = () => {
     <div ref={rootRef} className="site">
       <a className="skip-link" href="#work">{t.nav.work}</a>
 
+      <div className="scroll-progress" aria-hidden="true"><div ref={progressRef} className="scroll-progress-fill" /></div>
       <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
         <a className="wordmark" href="#top" aria-label="Mohamed Ebrahim">
           Mohamed&nbsp;Ebrahim<span className="peach-dot">.</span>
         </a>
         <nav className="site-nav" aria-label="Sections">
-          <a href="#work">{t.nav.work}</a>
-          <a href="#about">{t.nav.about}</a>
-          <a href="#stack">{t.nav.stack}</a>
-          <a href="#contact">{t.nav.contact}</a>
+          {(['work', 'about', 'stack', 'contact'] as const).map((id, i) => (
+            <a key={id} href={`#${id}`} className={active === id ? 'is-active' : ''} aria-current={active === id ? 'true' : undefined}>
+              <span className="nav-num">{String(i + 1).padStart(2, '0')}</span>{t.nav[id]}
+            </a>
+          ))}
         </nav>
         <div className="header-tools">
           <button type="button" className="tool-btn" onClick={toggleLanguage} aria-label={ar ? 'Switch to English' : 'التبديل إلى العربية'}>
@@ -110,6 +137,15 @@ const Home: React.FC = () => {
           </button>
         </div>
       </header>
+
+      <nav className="rail" aria-label={t.guide.youAreHere}>
+        {(['work', 'about', 'stack', 'contact'] as const).map((id, i) => (
+          <a key={id} href={`#${id}`} className={active === id ? 'is-active' : ''} aria-current={active === id ? 'true' : undefined}>
+            <span className="rail-num">{String(i + 1).padStart(2, '0')}</span>
+            <span className="rail-label">{t.guide.steps[i]}</span>
+          </a>
+        ))}
+      </nav>
 
       <section className="hero" id="top">
         <div className="hero-ghost" aria-hidden="true">MERN</div>
@@ -126,6 +162,17 @@ const Home: React.FC = () => {
             <a className="btn btn-ghost" href="#contact" data-magnetic>{t.hero.ctaContact}<ArrowUpRight size={16} /></a>
           </div>
         </div>
+        <ol className="journey hero-fade" aria-label={t.guide.start}>
+          {(['work', 'about', 'stack', 'contact'] as const).map((id, i) => (
+            <li key={id}>
+              <a href={`#${id}`}>
+                <span className="journey-num">{String(i + 1).padStart(2, '0')}</span>
+                <span>{t.guide.steps[i]}</span>
+                {i < 3 && <span className="journey-arrow" aria-hidden="true">→</span>}
+              </a>
+            </li>
+          ))}
+        </ol>
         <ul className="hero-meta hero-fade">
           {t.hero.meta.map((m) => <li key={m}>{m}</li>)}
         </ul>
@@ -148,6 +195,7 @@ const Home: React.FC = () => {
           <div className="section-head" data-reveal>
             <p className="section-label">{t.work.label}</p>
             <h2 className="section-title">{t.work.title} <em>{t.work.titleEm}</em></h2>
+            <p className="section-sub">{t.guide.workIntro}</p>
           </div>
 
           <div className="projects">
@@ -167,8 +215,11 @@ const Home: React.FC = () => {
                 <div className="project-body">
                   <p className="project-kind">{ar ? p.kindAr : p.kind}</p>
                   <h3 className="project-title">{ar ? p.titleAr : p.title}</h3>
-                  <p className="project-desc">{ar ? p.descriptionAr : p.description}</p>
-                  <p className="project-detail">{ar ? p.detailAr : p.detail}</p>
+                  <dl className="project-story">
+                    <div><dt>{t.guide.need}</dt><dd>{ar ? p.needAr : p.need}</dd></div>
+                    <div><dt>{t.guide.built}</dt><dd>{ar ? p.builtAr : p.built}</dd></div>
+                    <div className="is-result"><dt>{t.guide.result}</dt><dd>{ar ? p.resultAr : p.result}</dd></div>
+                  </dl>
                   <ul className="project-tags">
                     {p.tags.map((tag) => <li key={tag}>{tag}</li>)}
                   </ul>
@@ -201,12 +252,14 @@ const Home: React.FC = () => {
               ))}
             </ul>
           </div>
+          <a className="next-step" href="#about" data-reveal>{t.guide.nextAbout}<ArrowDown size={16} /></a>
         </section>
 
         <section className="section about" id="about">
           <div className="section-head" data-reveal>
             <p className="section-label">{t.about.label}</p>
             <h2 className="section-title">{t.about.title} <em>{t.about.titleEm}</em></h2>
+            <p className="section-sub">{t.guide.aboutIntro}</p>
           </div>
           <div className="about-grid">
             <figure className="about-photo" data-reveal>
@@ -225,12 +278,14 @@ const Home: React.FC = () => {
               </dl>
             </div>
           </div>
+          <a className="next-step" href="#stack" data-reveal>{t.guide.nextStack}<ArrowDown size={16} /></a>
         </section>
 
         <section className="section stack" id="stack">
           <div className="section-head" data-reveal>
             <p className="section-label">{t.stack.label}</p>
             <h2 className="section-title">{t.stack.title} <em>{t.stack.titleEm}</em></h2>
+            <p className="section-sub">{t.guide.stackIntro}</p>
           </div>
           <div className="stack-grid">
             <div data-reveal>
@@ -242,6 +297,7 @@ const Home: React.FC = () => {
               </ul>
             </div>
           </div>
+          <a className="next-step" href="#contact" data-reveal>{t.guide.nextContact}<ArrowDown size={16} /></a>
         </section>
 
         <section className="section contact" id="contact">
