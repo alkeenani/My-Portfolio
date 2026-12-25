@@ -7,10 +7,9 @@ export interface Project {
   titleAr: string;
   kind: string;
   kindAr: string;
-  description: string;
-  descriptionAr: string;
-  detail: string;
-  detailAr: string;
+  need: string; needAr: string;
+  built: string; builtAr: string;
+  result: string; resultAr: string;
   tags: string[];
   image: string;
   imageAlt: string;
@@ -27,12 +26,12 @@ export const projects: Project[] = [
     titleAr: 'مطعم العالمي',
     kind: 'Live client site — menu & ordering',
     kindAr: 'موقع عميل حي — منيو وطلبات',
-    description:
-      'A restaurant in Egypt needed its menu online with ordering that fits how its customers already talk: WhatsApp. I built the Arabic RTL storefront, the cart, and an admin dashboard so staff can change prices and availability without touching code.',
-    descriptionAr:
-      'مطعم في مصر كان محتاج المنيو أونلاين بطلبات تناسب طريقة زبائنه: واتساب. بنيت الواجهة العربية، وسلة الطلبات، ولوحة تحكم عشان الفريق يغيّر الأسعار والتوفر من غير ما يلمس كود.',
-    detail: 'Cart checkout composes the whole order into one WhatsApp message.',
-    detailAr: 'إتمام الطلب بيجمع الأوردر كله في رسالة واتساب واحدة.',
+    need: 'A restaurant in Egypt needed its menu online, with ordering that fits how its customers already talk: WhatsApp.',
+    needAr: 'مطعم في مصر كان محتاج المنيو أونلاين، بطلبات تناسب طريقة زبائنه: واتساب.',
+    built: 'The Arabic RTL storefront, the cart, and an admin dashboard so staff can change prices and availability without touching code.',
+    builtAr: 'الواجهة العربية، وسلة الطلبات، ولوحة تحكم عشان الفريق يغيّر الأسعار والتوفر من غير ما يلمس كود.',
+    result: 'A live site in real use. Cart checkout composes the whole order into one WhatsApp message.',
+    resultAr: 'موقع حي بيتستخدم فعليًا. إتمام الطلب بيجمع الأوردر كله في رسالة واتساب واحدة.',
     tags: ['React', 'Supabase', 'Arabic RTL', 'Admin dashboard'],
     image: alAlamy,
     imageAlt: 'Al-Alamy Restaurant live site hero, Arabic menu ordering page',
@@ -46,12 +45,12 @@ export const projects: Project[] = [
     titleAr: 'DivTask',
     kind: 'Productivity workspace — no backend',
     kindAr: 'مساحة إنتاجية — من غير باك إند',
-    description:
-      'Projects, tasks and notes in one browser workspace, plus a GitHub developer explorer. Everything persists in localStorage, so it works offline and there is no account to create.',
-    descriptionAr:
-      'مشاريع ومهام وملاحظات في مساحة واحدة في المتصفح، مع مستكشف لمطوري GitHub. كل حاجة بتتخزن في localStorage، فبيشتغل أوفلاين ومن غير حساب.',
-    detail: 'Task progress rolls up into each project automatically.',
-    detailAr: 'تقدم المهام بيتحسب تلقائيًا في تقدم كل مشروع.',
+    need: 'Projects, tasks and notes were scattered, with no single place to see progress.',
+    needAr: 'المشاريع والمهام والملاحظات كانت متبعترة، ومفيش مكان واحد تشوف منه التقدم.',
+    built: 'One browser workspace for projects, tasks and notes, plus a GitHub developer explorer. Everything persists in localStorage.',
+    builtAr: 'مساحة واحدة في المتصفح للمشاريع والمهام والملاحظات، مع مستكشف لمطوري GitHub. كل حاجة بتتخزن في localStorage.',
+    result: 'Works offline with no account to create, and task progress rolls up into each project automatically.',
+    resultAr: 'بيشتغل أوفلاين ومن غير حساب، وتقدم المهام بيتحسب تلقائيًا في تقدم كل مشروع.',
     tags: ['JavaScript', 'localStorage', 'GitHub API', 'Dashboard UI'],
     image: divTask,
     imageAlt: 'DivTask dashboard with projects, tasks and deadlines',
@@ -64,12 +63,12 @@ export const projects: Project[] = [
     titleAr: 'لاندينج الكناني',
     kind: 'Large static site — HTML & CSS only',
     kindAr: 'موقع ثابت كبير — HTML وCSS بس',
-    description:
-      'A fifteen-section landing page — mega menu, articles, gallery, pricing, events, statistics — built with semantic HTML5 and CSS3 and zero JavaScript. The constraint was the point: layout, animation and responsiveness from CSS alone.',
-    descriptionAr:
-      'لاندينج من خمسة عشر قسمًا — ميجا منيو ومقالات ومعرض وأسعار وفعاليات وإحصائيات — مبنية بـHTML5 وCSS3 ومن غير JavaScript خالص. القيد كان هو الهدف: تخطيط وحركة وتجاوب من CSS بس.',
-    detail: 'Fully responsive from phone to desktop with no framework.',
-    detailAr: 'متجاوبة بالكامل من الموبايل للديسكتوب من غير فريمورك.',
+    need: 'A large landing page — mega menu, articles, gallery, pricing, events, statistics — with a hard constraint: no JavaScript.',
+    needAr: 'لاندينج كبيرة — ميجا منيو ومقالات ومعرض وأسعار وفعاليات وإحصائيات — بشرط صعب: من غير JavaScript.',
+    built: 'Fifteen sections in semantic HTML5 and CSS3 only. Layout, animation and responsiveness all come from CSS.',
+    builtAr: 'خمسة عشر قسمًا بـHTML5 وCSS3 بس. التخطيط والحركة والتجاوب كلهم من CSS.',
+    result: 'Fully responsive from phone to desktop with no framework.',
+    resultAr: 'متجاوبة بالكامل من الموبايل للديسكتوب من غير فريمورك.',
     tags: ['HTML5', 'CSS3', 'Responsive', 'No JavaScript'],
     image: alkenaniWorld,
     imageAlt: 'Alkenani Landing Page hero section',
@@ -83,12 +82,12 @@ export const projects: Project[] = [
     titleAr: 'Guess The Word',
     kind: 'Browser game — vanilla JavaScript',
     kindAr: 'لعبة متصفح — JavaScript خام',
-    description:
-      'A word-guessing game with a random word generator, per-letter feedback and input validation, written in plain JavaScript. Small on purpose: the whole game loop fits in one readable file.',
-    descriptionAr:
-      'لعبة تخمين كلمات بمولّد كلمات عشوائي، ورد فعل لكل حرف، وتحقق من الإدخال، مكتوبة بـJavaScript خام. صغيرة عن قصد: حلقة اللعبة كلها في ملف واحد مقروء.',
-    detail: 'Dynamic game logic and validation without any library.',
-    detailAr: 'منطق لعب ديناميكي وتحقق من الإدخال من غير أي مكتبة.',
+    need: 'A small, readable browser game to practice real game logic in plain JavaScript.',
+    needAr: 'لعبة متصفح صغيرة ومقروءة للتدرب على منطق لعب حقيقي بـJavaScript خام.',
+    built: 'A word-guessing game with a random word generator, per-letter feedback and input validation.',
+    builtAr: 'لعبة تخمين كلمات بمولّد كلمات عشوائي، ورد فعل لكل حرف، وتحقق من الإدخال.',
+    result: 'Dynamic game logic and validation without any library — the whole loop fits in one readable file.',
+    resultAr: 'منطق لعب ديناميكي وتحقق من الإدخال من غير أي مكتبة — الحلقة كلها في ملف واحد مقروء.',
     tags: ['JavaScript', 'Game logic', 'DOM'],
     image: guessWord,
     imageAlt: 'Guess The Word game screen',
