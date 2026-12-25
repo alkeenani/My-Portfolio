@@ -1,3 +1,10 @@
 [build]
   command = "npm run build"
   publish = "dist"
+
+# Duplicate copy: permanently redirect everything to the official site.
+[[redirects]]
+  from = "/*"
+  to = "https://my-portfolio-alkenani.vercel.app/:splat"
+  status = 301
+  force = true
